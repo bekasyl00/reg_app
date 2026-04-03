@@ -9,6 +9,7 @@
         v-model="model"
         v-bind="$attrs"
       />
+      <div class="app-input-glow"></div>
     </div>
     <Transition name="fade">
       <span v-if="error" class="app-input-error">{{ error }}</span>
@@ -34,52 +35,89 @@ const model = defineModel<string>()
 .app-input-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
+  gap: 0.5rem;
   text-align: left;
+  width: 100%;
 }
 
 .app-input-label {
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--color-text-main);
+  letter-spacing: 0.01em;
+  margin-left: 0.25rem;
+}
+
+.app-input-container {
+  position: relative;
+  width: 100%;
 }
 
 .app-input {
   width: 100%;
-  padding: 0.75rem 1rem;
+  padding: 0.85rem 1rem;
   font-size: 1rem;
   color: var(--color-text-main);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  transition: all var(--transition-fast);
+  transition: all var(--transition-normal);
   outline: none;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+  position: relative;
+  backdrop-filter: blur(8px);
 }
 
 .app-input::placeholder {
   color: var(--color-text-muted);
 }
 
+.app-input-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-glow);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  filter: blur(12px);
+  z-index: 1;
+  pointer-events: none;
+}
+
 .app-input:hover {
   border-color: var(--color-border-hover);
+  background-color: var(--color-surface-hover);
 }
 
 .app-input:focus {
   border-color: var(--color-primary);
-  box-shadow: var(--shadow-focus);
+  background-color: var(--color-surface-hover);
+}
+
+.app-input:focus + .app-input-glow {
+  opacity: 0.6;
 }
 
 .app-input.has-error {
   border-color: var(--color-danger);
 }
 .app-input.has-error:focus {
-  box-shadow: var(--shadow-focus-danger);
+  box-shadow: none;
+}
+.app-input.has-error:focus + .app-input-glow {
+  background: var(--color-danger-light);
+  opacity: 0.8;
 }
 
 .app-input-error {
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   color: var(--color-danger);
-  margin-top: 0.1rem;
+  margin-left: 0.25rem;
+  font-weight: 500;
 }
 
 .fade-enter-active,

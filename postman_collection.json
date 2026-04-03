@@ -1,0 +1,115 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7890-1234-56789abcdef0",
+		"name": "Registration App API (Mock)",
+		"description": "Базовые API-запросы для демонстрации логики приложения Registration App на собеседовании.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Auth (Авторизация)",
+			"item": [
+				{
+					"name": "1. Регистрация нового профиля",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Александр Разработчик\",\n  \"email\": \"alex.dev@example.com\",\n  \"password\": \"SecurePass123!\",\n  \"confirmPassword\": \"SecurePass123!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "Эндпоинт для регистрации. Ожидаем в ответ объект пользователя и JWT (или устанавливаем HttpOnly Cookie)."
+					},
+					"response": []
+				},
+				{
+					"name": "2. Вход (Логин)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"alex.dev@example.com\",\n  \"password\": \"SecurePass123!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Эндпоинт для авторизации. Принимает email и пароль, возвращает токен доступа."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "User (Пользователь)",
+			"item": [
+				{
+					"name": "3. Получить данные дашборда",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user/profile",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"user",
+								"profile"
+							]
+						},
+						"description": "Защищенный роут. Требует передачи JWT токена в заголовке Authorization. Возвращает данные профиля для Dashboard."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		},
+		{
+			"key": "jwt_token",
+			"value": "mock-jwt-token-999",
+			"type": "string"
+		}
+	]
+}

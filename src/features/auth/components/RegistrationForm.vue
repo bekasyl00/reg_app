@@ -1,6 +1,6 @@
 <template>
-  <div class="registration-form">
-    <div class="registration-form__header">
+  <div class="auth-form glass-panel">
+    <div class="auth-form__header">
       <h2>Создать аккаунт</h2>
       <p>Заполните данные для присоединения к платформе.</p>
     </div>
@@ -9,7 +9,7 @@
       {{ serverError }}
     </AppAlert>
 
-    <div v-if="success" class="registration-form__success">
+    <div v-if="success" class="auth-form__success">
       <div class="success-icon">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
       </div>
@@ -17,7 +17,7 @@
       <p>Перенаправляем в личный кабинет...</p>
     </div>
 
-    <form v-else @submit="onSubmit" class="registration-form__fields">
+    <form v-else @submit="onSubmit" class="auth-form__fields">
       <AppInput
         name="name"
         label="Ваше имя"
@@ -46,7 +46,7 @@
         type="submit"
         :is-loading="isSubmitting"
         variant="primary"
-        class="registration-form__submit"
+        class="auth-form__submit"
       >
         Зарегистрироваться
       </AppButton>
@@ -96,10 +96,10 @@ const onSubmit = handleSubmit(async (values: RegistrationFormValues) => {
     authStore.setSession(response.user, response.token);
     success.value = true;
     
-    // Redirect after brief delay to show success state
+    // Redirect after brief delay
     setTimeout(() => {
       router.push({ name: 'dashboard' });
-    }, 2000);
+    }, 1500);
   } catch (err: any) {
     serverError.value = err.message || 'Произошла непредвиденная ошибка';
     showServerError.value = true;
@@ -108,52 +108,71 @@ const onSubmit = handleSubmit(async (values: RegistrationFormValues) => {
 </script>
 
 <style scoped>
-.registration-form {
-  background: var(--color-surface);
+.auth-form {
   padding: 2.5rem;
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lg);
   width: 100%;
   max-width: 440px;
   margin: 0 auto;
+  position: relative;
+  overflow: hidden;
 }
 
-.registration-form__header {
+.auth-form::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 15rem; height: 15rem;
+  background: radial-gradient(circle, var(--color-glow), transparent 70%);
+  border-radius: 50%;
+  filter: blur(40px);
+  z-index: 0;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.auth-form > * {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-form__header {
   text-align: center;
   margin-bottom: 2.5rem;
 }
 
-.registration-form__header h2 {
-  font-size: 1.75rem;
+.auth-form__header h2 {
+  font-size: 1.85rem;
   font-weight: 700;
   color: var(--color-text-main);
   letter-spacing: -0.025em;
   margin-bottom: 0.5rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
 }
 
-.registration-form__header p {
+.auth-form__header p {
   color: var(--color-text-muted);
   font-size: 0.95rem;
 }
 
-.registration-form__fields {
+.auth-form__fields {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
 }
 
-.registration-form__submit {
+.auth-form__submit {
   margin-top: 1rem;
 }
 
-.registration-form__success {
+.auth-form__success {
   text-align: center;
   padding: 2rem 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.5rem;
-  animation: scale-up 0.4s ease-out;
+  animation: scale-up 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .success-icon {
@@ -166,6 +185,7 @@ const onSubmit = handleSubmit(async (values: RegistrationFormValues) => {
   align-items: center;
   justify-content: center;
   animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 20px var(--color-success-light);
 }
 
 .success-icon svg {
@@ -173,15 +193,14 @@ const onSubmit = handleSubmit(async (values: RegistrationFormValues) => {
   height: 40px;
 }
 
-.registration-form__success h3 {
+.auth-form__success h3 {
   font-size: 1.5rem;
   font-weight: 600;
   color: var(--color-text-main);
 }
 
-.registration-form__success p {
+.auth-form__success p {
   color: var(--color-text-muted);
-  font-size: 0.95rem;
 }
 
 @keyframes scale-up {
